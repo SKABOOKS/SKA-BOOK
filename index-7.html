@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Buy educational books from SKA - Success Ki Asha by Akash Gupta Sir.">
+<title>SKA – Success Ki Asha | Book Store</title>
+<style>
+:root{--blue:#102b83;--red:#e52328;--ink:#18213b;--muted:#65708a;--bg:#f4f7ff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(115deg,#09246e,#174bc0);color:#fff;padding:24px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.brand{font-size:25px;font-weight:900;letter-spacing:.4px}
+.brand small{display:block;font-size:12px;font-weight:600;color:#ffe36a;margin-top:4px}
+header a{color:#fff;text-decoration:none;border:1px solid #ffffff80;padding:10px 15px;border-radius:24px}
+.hero{text-align:center;padding:44px 18px 32px;background:linear-gradient(180deg,#e4efff,#f4f7ff)}
+.hero h1{font-size:clamp(30px,5vw,48px);margin:0 0 10px;color:var(--blue)}
+.hero p{margin:0;color:#4e5d7d;font-size:17px}
+.wrap{max-width:1150px;margin:auto;padding:28px 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:22px}
+.card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 25px #1b367018;border:1px solid #e4e9f5;display:flex;flex-direction:column}
+.card img{width:100%;height:370px;object-fit:contain;background:#fff;padding:10px}
+.info{padding:17px;display:flex;flex-direction:column;flex:1}
+.info h2{font-size:20px;margin:0 0 8px;color:var(--blue)}
+.info p{color:var(--muted);line-height:1.45;margin:0 0 12px}
+.price{font-size:23px;font-weight:900;color:var(--red);margin:4px 0 14px}
+.buy{border:0;background:var(--red);color:#fff;font-weight:800;padding:13px;border-radius:10px;font-size:16px;cursor:pointer;text-decoration:none;text-align:center}
+.buy:hover{background:#bd171c}
+.section-title{text-align:center;color:var(--blue);font-size:28px;margin:8px 0 24px}
+.checkout{background:#fff;border-radius:18px;padding:24px;box-shadow:0 8px 25px #1b367018;max-width:760px;margin:25px auto}
+label{display:block;font-weight:700;margin:13px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ccd5e7;border-radius:9px;font-size:16px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.paybox{background:#f2f6ff;padding:18px;border-radius:14px;margin-top:18px;text-align:center}
+.paybox img{display:block;width:min(300px,90%);height:auto;max-height:380px;object-fit:contain;background:#fff;margin:12px auto;border-radius:12px}
+.upi{font-weight:800;color:var(--blue);word-break:break-all}
+.note{font-size:13px;color:#68748e;line-height:1.5}
+footer{background:#0a205f;color:#fff;text-align:center;padding:26px 15px;margin-top:40px}
+footer a{color:#ffe36a}
+@media(max-width:600px){.row{grid-template-columns:1fr}.card img{height:330px}header{justify-content:center;text-align:center}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">SKA – SUCCESS KI ASHA<small>Learn • Prepare • Achieve</small></div>
+  <a href="#books">Explore Books</a>
+</header>
+
+<section class="hero">
+  <h1>Learn Today. Succeed Tomorrow.</h1>
+  <p>Books by Akash Gupta Sir | Your learning journey starts here.</p>
+</section>
+
+<main class="wrap" id="books">
+  <h2 class="section-title">Our Books</h2>
+  <div class="grid">
+    <article class="card">
+      <img src="junior-gk.jpg" alt="Junior GK 2500+ book cover">
+      <div class="info">
+        <h2>Junior GK 2500+</h2>
+        <p>Complete Guide for General Knowledge — India &amp; World GK, History, Science, Polity, Economy, Current Affairs, Sports and more.</p>
+        <div class="price">₹132</div>
+        <button class="buy" onclick="chooseBook('Junior GK 2500+',132)">Order This Book</button>
+      </div>
+    </article>
+    <article class="card">
+      <img src="basic-english.jpg" alt="Basic English book cover">
+      <div class="info">
+        <h2>Basic English (Up to Class 8)</h2>
+        <p>Alphabet, grammar basics, tenses, vocabulary, reading, writing and Hindi–English translation.</p>
+        <div class="price">₹105</div>
+        <button class="buy" onclick="chooseBook('Basic English (Up to Class 8)',105)">Order This Book</button>
+      </div>
+    </article>
+    <article class="card">
+      <img src="basic-maths.jpg" alt="Basic to Advance Maths Junior Part 1 book cover">
+      <div class="info">
+        <h2>Basic to Advance Maths – Junior Part 1</h2>
+        <p>Number system, simplification, percentage, ratio, profit &amp; loss, time &amp; work, speed, geometry and more.</p>
+        <div class="price">₹180</div>
+        <button class="buy" onclick="chooseBook('Basic to Advance Maths – Junior Part 1',180)">Order This Book</button>
+      </div>
+    </article>
+  </div>
+
+  <section class="checkout" id="order">
+    <h2 class="section-title">Place Your Order</h2>
+    <form id="orderForm">
+      <label for="book">Select book</label>
+      <select id="book" required onchange="updatePrice()">
+        <option value="">Choose a book</option>
+        <option value="Junior GK 2500+|132">Junior GK 2500+ — ₹132</option>
+        <option value="Basic English (Up to Class 8)|105">Basic English — ₹105</option>
+        <option value="Basic to Advance Maths – Junior Part 1|180">Basic to Advance Maths — ₹180</option>
+      </select>
+      <div class="row">
+        <div><label for="name">Your name</label><input id="name" required placeholder="Full name"></div>
+        <div><label for="phone">Mobile number</label><input id="phone" required inputmode="numeric" pattern="[0-9]{10}" placeholder="10-digit mobile number"></div>
+      </div>
+      <label for="address">Full delivery address with PIN code</label>
+      <textarea id="address" rows="3" required placeholder="House/Street, Village/City, District, State, PIN"></textarea>
+      <label for="qty">Quantity</label>
+      <input id="qty" type="number" min="1" value="1" required onchange="updatePrice()">
+      <p class="price" id="total">Book total: ₹—</p>
+      <p class="note">Delivery charges, if any, will be confirmed separately before dispatch.</p>
+      <button class="buy" type="submit">Send Order on WhatsApp</button>
+    </form>
+
+    <div class="paybox">
+      <h3>Compulsory UPI Payment</h3>
+      <p>Scan the QR code below with any UPI app and pay the displayed book total.</p>
+      <img src="upi-qr.jpg" alt="Official Paytm UPI QR code for Akash Kumar">
+      <label for="utr">UPI transaction ID / UTR</label>
+      <input id="utr" required placeholder="Enter payment reference / UTR">
+      <label style="display:flex;gap:9px;align-items:flex-start;text-align:left;font-weight:600">
+        <input id="paidConfirm" type="checkbox" required style="width:auto;margin-top:3px">
+        I have completed the UPI payment and entered the transaction reference.
+      </label>
+      <p class="note">After submitting, WhatsApp will open with your order details and UTR. Your order remains pending until payment is verified in the receiving UPI/bank app. Do not rely only on a screenshot.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>SKA – SUCCESS KI ASHA</strong><br>
+  By Akash Gupta Sir<br><br>
+  Contact / WhatsApp: <a href="https://wa.me/917257937639">+91 72579 37639</a><br>
+  Instagram: akash_gupta211825
+</footer>
+
+<script>
+function chooseBook(name,price){
+  const select=document.getElementById('book');
+  [...select.options].forEach(option=>{
+    if(option.value===name+'|'+price) select.value=option.value;
+  });
+  updatePrice();
+  document.getElementById('order').scrollIntoView({behavior:'smooth'});
+}
+function updatePrice(){
+  const value=document.getElementById('book').value;
+  const quantity=Math.max(1,parseInt(document.getElementById('qty').value||'1',10));
+  const price=value?Number(value.split('|').pop()):0;
+  document.getElementById('total').textContent='Book total: '+(price?'₹'+(price*quantity):'₹—');
+}
+document.getElementById('orderForm').addEventListener('submit',function(event){
+  event.preventDefault();
+  const value=document.getElementById('book').value;
+  if(!value){alert('Please select a book.');return;}
+  const [book,priceText]=value.split('|');
+  const quantity=Math.max(1,parseInt(document.getElementById('qty').value||'1',10));
+  const amount=Number(priceText)*quantity;
+  const name=document.getElementById('name').value.trim();
+  const phone=document.getElementById('phone').value.trim();
+  const address=document.getElementById('address').value.trim();
+  const utr=document.getElementById('utr').value.trim();
+  if(!utr || !document.getElementById('paidConfirm').checked){
+    alert('Please complete the UPI payment, enter the UTR, and tick the confirmation box.');
+    return;
+  }
+  const message=`SKA BOOK ORDER - PAYMENT CHECK REQUIRED\nBook: ${book}\nQuantity: ${quantity}\nBook total: Rs. ${amount} (delivery extra if applicable)\nCustomer name: ${name}\nMobile: ${phone}\nDelivery address: ${address}\nUPI transaction ID / UTR: ${utr}\nCustomer confirms payment made. Please verify the credit in the receiving bank/UPI app before confirming dispatch.`;
+  window.open('https://wa.me/917257937639?text='+encodeURIComponent(message),'_blank');
+});
+updatePrice();
+</script>
+</body>
+</html>
